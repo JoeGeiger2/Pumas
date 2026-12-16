@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent.parent
 
 DIRS = [
+    ("saison2027",     "Saison 2027",     "Dokumente und Informationen zur Saison"),
     ("saison2026",     "Saison 2026",     "Dokumente und Informationen zur Saison"),
     ("startlisten",    "Startlisten",     "Aktuelle Startlisten als PDF"),
     ("ergebnisse",     "Ergebnisse",      "Turnierergebnisse als PDF"),
@@ -43,8 +44,11 @@ CSS = """
 def generate(dirname, title, sub):
     folder = ROOT / dirname
     if not folder.exists():
-        print(f"  Ordner nicht gefunden: {dirname}, überspringe.")
-        return
+        if dirname == "saison2027":
+            folder.mkdir()
+        else:
+            print(f"  Ordner nicht gefunden: {dirname}, überspringe.")
+            return
 
     # Dateien sammeln
     files = sorted(folder.iterdir())

@@ -1,15 +1,21 @@
 name: Index-Seiten generieren
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
     paths:
+      - '.github/scripts/**'
       - 'saison2026/**'
+      - 'saison2027/**'
       - 'startlisten/**'
       - 'ergebnisse/**'
       - 'fotos/**'
       - 'ausschreibungen/**'
+
+permissions:
+  contents: write
 
 jobs:
   generate:
@@ -26,6 +32,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add saison2026/index.html startlisten/index.html ergebnisse/index.html fotos/index.html ausschreibungen/index.html
+          git add -- '*/index.html'
           git diff --staged --quiet || git commit -m "Index-Seiten automatisch aktualisiert"
           git push
